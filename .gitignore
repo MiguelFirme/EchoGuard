@@ -1,0 +1,7 @@
+# Arquivos gerados por ferramentas de compilacao e editores.
+build/
+.pio/
+.vscode/
+*.hex
+*.elf
+*.bin

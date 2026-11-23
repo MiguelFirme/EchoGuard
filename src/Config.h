@@ -1,0 +1,24 @@
+#pragma once
+
+#include <Arduino.h>
+
+namespace Config {
+constexpr uint8_t kTriggerPin = 8;
+constexpr uint8_t kEchoPin = 7;
+constexpr uint8_t kServoPin = 9;
+
+// Limites conservadores para evitar forcar o batente de servos comuns.
+constexpr uint8_t kMinAngleDeg = 0;
+constexpr uint8_t kMaxAngleDeg = 180;
+constexpr uint8_t kAngleStepDeg = 1;
+constexpr unsigned long kSettleTimeMs = 5;
+constexpr unsigned long kStatusIntervalMs = 1000;
+constexpr float kDetectionRangeCm = 50.0f;
+constexpr uint8_t kTrackingWindowDeg = 18;
+constexpr uint8_t kLostPasses = 2;
+
+// 25 ms de eco correspondem a aproximadamente 4,3 m de distancia ao objeto.
+constexpr unsigned long kEchoTimeoutUs = 25000;
+constexpr float kMinDistanceCm = 2.0f;
+constexpr float kMaxDistanceCm = 400.0f;
+}  // namespace Config
