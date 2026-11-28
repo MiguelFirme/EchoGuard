@@ -9,5 +9,13 @@ void setup() {
 }
 
 void loop() {
+  while (Serial.available() > 0) {
+    const char command = Serial.read();
+    if (command == 'V') {
+      radar.setVisualizationMode(true);
+    } else if (command == 'H') {
+      radar.setVisualizationMode(false);
+    }
+  }
   radar.update();
 }

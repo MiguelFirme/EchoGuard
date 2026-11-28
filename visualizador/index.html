@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EchoGuard | Sonar</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="protocol.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="screen">
+    <canvas id="radar" role="img" aria-label="Radar semicircular com varredura verde e ecos vermelhos"></canvas>
+    <div class="toolbar">
+      <div class="brand">ECHOGUARD <span>SONAR</span></div>
+      <div class="controls">
+        <span class="connection" id="connection" role="status" aria-live="polite"><i></i><span id="connectionText">Desconectado</span></span>
+        <button id="connectBtn" type="button">Conectar</button>
+        <button id="disconnectBtn" type="button" disabled>Desconectar</button>
+        <button id="demoBtn" type="button">Demonstração</button>
+        <label for="rangeSelect">Escala</label>
+        <select id="rangeSelect" aria-label="Escala do radar">
+          <option value="100" selected>100 cm</option>
+          <option value="200">200 cm</option>
+          <option value="400">400 cm</option>
+        </select>
+      </div>
+    </div>
+    <div class="readout" id="readout" aria-live="polite">Aguardando dados do Arduino</div>
+    <div class="help" id="helpText">Feche o Monitor Serial da IDE antes de conectar.</div>
+  </main>
+</body>
+</html>

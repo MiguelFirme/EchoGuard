@@ -13,7 +13,7 @@ constexpr uint8_t kMaxAngleDeg = 180;
 constexpr uint8_t kAngleStepDeg = 1;
 constexpr unsigned long kSettleTimeMs = 5;
 constexpr unsigned long kStatusIntervalMs = 1000;
-constexpr float kDetectionRangeCm = 50.0f;
+constexpr float kDetectionRangeCm = 20.0f;
 constexpr uint8_t kTrackingWindowDeg = 18;
 constexpr uint8_t kLostPasses = 2;
 

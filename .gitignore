@@ -5,3 +5,6 @@ build/
 *.hex
 *.elf
 *.bin
+.venv/
+__pycache__/
+*.pyc

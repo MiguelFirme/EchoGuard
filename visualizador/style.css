@@ -1,0 +1,31 @@
+:root { color-scheme: dark; font-family: ui-monospace, Consolas, "Courier New", monospace; background: #1b1b1b; color: #b8ffad; }
+* { box-sizing: border-box; }
+html, body { width: 100%; height: 100%; margin: 0; }
+body { overflow: hidden; }
+button, select { font: inherit; }
+.screen { width: 100vw; height: 100vh; min-height: 320px; position: relative; background: #1b1b1b; overflow: hidden; }
+canvas { display: block; width: 100%; height: 100%; }
+.toolbar { position: absolute; z-index: 2; top: 14px; left: 18px; right: 18px; display: flex; justify-content: space-between; align-items: flex-start; gap: 18px; pointer-events: none; }
+.brand, .controls { background: #1b1b1bdd; border: 1px solid #345d32; border-radius: 5px; box-shadow: 0 2px 15px #0008; pointer-events: auto; }
+.brand { padding: 9px 12px; color: #6eec5b; font-size: 13px; font-weight: 800; letter-spacing: .16em; white-space: nowrap; }
+.brand span { color: #e2f6df; font-weight: 400; }
+.controls { display: flex; align-items: center; flex-wrap: wrap; justify-content: flex-end; gap: 7px; padding: 5px; }
+.connection { display: inline-flex; align-items: center; gap: 7px; padding: 6px 8px; color: #b3b7b1; font-size: 11px; white-space: nowrap; }
+.connection i { width: 7px; height: 7px; border-radius: 50%; background: #777; }
+.connection.connected i { background: #67f75b; box-shadow: 0 0 8px #67f75b; }
+.connection.demo i { background: #e6b159; box-shadow: 0 0 8px #e6b159; }
+button, select { border: 1px solid #3d7137; border-radius: 3px; color: #c8ffc0; background: #263c24; padding: 7px 9px; font-size: 11px; }
+button { cursor: pointer; }
+button:hover:not(:disabled) { background: #365a2f; }
+button:disabled { opacity: .42; cursor: not-allowed; }
+button:focus-visible, select:focus-visible { outline: 2px solid #a8ff8d; outline-offset: 2px; }
+.controls label { color: #88c981; font-size: 11px; padding-left: 4px; }
+.readout, .help { position: absolute; z-index: 2; bottom: 13px; padding: 6px 8px; background: #1b1b1bd9; color: #8adf7d; font-size: 11px; letter-spacing: .04em; }
+.readout { left: 18px; }
+.help { right: 18px; color: #a8b5a6; text-align: right; max-width: 45vw; }
+@media (max-width: 760px) {
+  .toolbar { left: 9px; right: 9px; top: 8px; flex-direction: column; gap: 6px; }
+  .controls { justify-content: flex-start; }
+  .readout { left: 9px; bottom: 7px; }
+  .help { right: 9px; bottom: 7px; max-width: 50vw; }
+}

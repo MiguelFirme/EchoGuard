@@ -14,6 +14,10 @@ void RadarScanner::begin() {
   lastStatusMs_ = lastMoveMs_;
 }
 
+void RadarScanner::setVisualizationMode(bool enabled) {
+  visualizationMode_ = enabled;
+}
+
 void RadarScanner::update() {
   // Mede em cada passo para detectar o alvo; resume o estado uma vez por segundo.
   if (millis() - lastMoveMs_ < Config::kSettleTimeMs) {
@@ -23,7 +27,9 @@ void RadarScanner::update() {
   const float distanceCm = measureDistanceCm();
   processReading(distanceCm);
 
-  if (millis() - lastStatusMs_ >= Config::kStatusIntervalMs) {
+  if (visualizationMode_) {
+    printVisualizationData(distanceCm);
+  } else if (millis() - lastStatusMs_ >= Config::kStatusIntervalMs) {
     printStatus(distanceCm);
     lastStatusMs_ = millis();
   }
@@ -172,5 +178,21 @@ void RadarScanner::printStatus(float distanceCm) {
   } else {
     Serial.print(distanceCm, 1);
     Serial.println(F(" cm"));
+  }
+}
+
+void RadarScanner::printVisualizationData(float distanceCm) {
+  // DATA,angulo,distancia,modo,angulo_do_alvo
+  Serial.print(F("DATA,"));
+  Serial.print(angleDeg_);
+  Serial.print(',');
+  Serial.print(distanceCm, 1);
+  Serial.print(',');
+  Serial.print(mode_ == Mode::Tracking ? F("TRACK") : F("SCAN"));
+  Serial.print(',');
+  if (mode_ == Mode::Tracking) {
+    Serial.println(targetAngleDeg_);
+  } else {
+    Serial.println(-1);
   }
 }

@@ -7,6 +7,7 @@ class RadarScanner {
  public:
   void begin();
   void update();
+  void setVisualizationMode(bool enabled);
 
  private:
   enum class Mode : uint8_t { Searching, Tracking };
@@ -16,6 +17,7 @@ class RadarScanner {
   void finishTrackingPass();
   void advanceServo();
   void printStatus(float distanceCm);
+  void printVisualizationData(float distanceCm);
 
   Servo servo_;
   Mode mode_ = Mode::Searching;
@@ -28,6 +30,7 @@ class RadarScanner {
   uint16_t hitAngleSum_ = 0;
   uint8_t hitCount_ = 0;
   uint8_t missedPasses_ = 0;
+  bool visualizationMode_ = false;
   unsigned long lastMoveMs_ = 0;
   unsigned long lastStatusMs_ = 0;
 };
