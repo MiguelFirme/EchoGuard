@@ -13,7 +13,7 @@ test('interpreta uma medição de busca e uma de acompanhamento', () => {
 
 test('ignora mensagens humanas e dados corrompidos', () => {
   for (const line of [
-    'Sentinela iniciado | Alcance do alvo: 50 cm',
+    'Sentinela iniciado | Alcance do alvo: 20 cm',
     'BUSCANDO | Angulo: 84 graus',
     'DATA,181,35.2,TRACK,90',
     'DATA,84,NaN,TRACK,90',

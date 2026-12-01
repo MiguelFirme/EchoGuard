@@ -5,11 +5,14 @@
 void RadarScanner::begin() {
   pinMode(Config::kTriggerPin, OUTPUT);
   pinMode(Config::kEchoPin, INPUT);
+  pinMode(Config::kAlertLedPin, OUTPUT);
   digitalWrite(Config::kTriggerPin, LOW);
+  digitalWrite(Config::kAlertLedPin, LOW);
 
   angleDeg_ = Config::kMinAngleDeg;
   servo_.attach(Config::kServoPin);
   servo_.write(angleDeg_);
+  lcd_.begin();
   lastMoveMs_ = millis();
   lastStatusMs_ = lastMoveMs_;
 }
@@ -25,12 +28,25 @@ void RadarScanner::update() {
   }
 
   const float distanceCm = measureDistanceCm();
+  digitalWrite(Config::kAlertLedPin,
+               distanceCm >= Config::kMinDistanceCm &&
+                       distanceCm < Config::kAlertLedRangeCm
+                   ? HIGH
+                   : LOW);
   processReading(distanceCm);
 
   if (visualizationMode_) {
     printVisualizationData(distanceCm);
-  } else if (millis() - lastStatusMs_ >= Config::kStatusIntervalMs) {
-    printStatus(distanceCm);
+  }
+  if (millis() - lastStatusMs_ >= Config::kStatusIntervalMs) {
+    if (!visualizationMode_) {
+      printStatus(distanceCm);
+    }
+    if (mode_ == Mode::Tracking) {
+      lcd_.showTracking(targetAngleDeg_, targetDistanceCm_);
+    } else {
+      lcd_.showSearching(angleDeg_, distanceCm);
+    }
     lastStatusMs_ = millis();
   }
 

@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "author": "EchoGuard",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-arduino-uno", "id": "uno", "top": 40, "left": 100, "attrs": {} },
+    {
+      "type": "wokwi-hc-sr04",
+      "id": "ultrasonic",
+      "top": -125,
+      "left": 405,
+      "attrs": { "distance": "15" }
+    },
+    { "type": "wokwi-servo", "id": "servo", "top": 165, "left": 435, "attrs": {} },
+    {
+      "type": "wokwi-lcd1602",
+      "id": "lcd",
+      "top": 428.8,
+      "left": 255.2,
+      "attrs": { "pins": "i2c", "i2cAddress": "0x27" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "ledResistor",
+      "top": 250,
+      "left": 675,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "alertLed",
+      "top": 345,
+      "left": 675,
+      "attrs": { "color": "red", "label": "Alerta <20 cm" }
+    }
+  ],
+  "connections": [
+    [ "uno:5V", "ultrasonic:VCC", "red", [ "v-97.1", "h216.3" ] ],
+    [ "uno:GND.1", "ultrasonic:GND", "black", [ "v-49", "h290.8" ] ],
+    [ "uno:8", "ultrasonic:TRIG", "green", [ "v-58.6", "h213.3" ] ],
+    [ "uno:7", "ultrasonic:ECHO", "blue", [ "v-39.4", "h207.3" ] ],
+    [ "uno:9", "servo:PWM", "orange", [ "v-20.2", "h172" ] ],
+    [ "uno:5V", "servo:V+", "red", [] ],
+    [ "uno:GND.2", "servo:GND", "black", [] ],
+    [ "uno:5V", "lcd:VCC", "red", [ "v27.7", "h-0.8" ] ],
+    [ "uno:GND.3", "lcd:GND", "black", [ "v37.3", "h-48.6", "v192" ] ],
+    [ "uno:A4", "lcd:SDA", "blue", [ "v56.5", "h-125.2", "v191.8" ] ],
+    [ "uno:A5", "lcd:SCL", "yellow", [ "v75.7", "h-144.3", "v182.1" ] ],
+    [ "uno:6", "ledResistor:1", "green", [ "v-29.8", "h376.5" ] ],
+    [ "ledResistor:2", "alertLed:A", "red", [ "h34.2", "v131.35" ] ],
+    [ "alertLed:C", "uno:GND.2", "black", [] ]
+  ],
+  "dependencies": {}
+}

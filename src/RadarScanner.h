@@ -2,6 +2,7 @@
 
 #include <Arduino.h>
 #include <Servo.h>
+#include "LcdDisplay.h"
 
 class RadarScanner {
  public:
@@ -20,6 +21,7 @@ class RadarScanner {
   void printVisualizationData(float distanceCm);
 
   Servo servo_;
+  LcdDisplay lcd_;
   Mode mode_ = Mode::Searching;
   uint8_t angleDeg_ = 0;
   int8_t direction_ = 1;

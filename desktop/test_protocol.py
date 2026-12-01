@@ -16,7 +16,7 @@ class ProtocolTests(unittest.TestCase):
 
     def test_ignores_human_output_and_invalid_data(self):
         for line in (
-            "Sentinela iniciado | Alcance do alvo: 50 cm",
+            "Sentinela iniciado | Alcance do alvo: 20 cm",
             "DATA,181,35.2,TRACK,90",
             "DATA,84,nan,TRACK,90",
             "DATA,84,35.2,SCAN,90",
